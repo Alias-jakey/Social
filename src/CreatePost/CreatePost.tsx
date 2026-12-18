@@ -69,7 +69,10 @@ export default function CreatePost ({user , refetch} : userType){
     function imageHandler(){
         if(photoInput.current){
             const file = photoInput.current?.files?.[0]
-            setImage(URL.createObjectURL(file))
+            if(file){
+                 setImage(URL.createObjectURL(file))
+            }
+            
         }
     }
     if(user != null){

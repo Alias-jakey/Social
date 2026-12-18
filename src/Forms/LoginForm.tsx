@@ -3,7 +3,6 @@ import { useForm } from "react-hook-form"
 import { signIn } from "../Auth";
 import { useAuthContext } from "../AuthContext";
 import { useNavigate } from "react-router-dom";
-import { getUser } from "../Users";
 
 interface regexType {
     password : RegExp,
