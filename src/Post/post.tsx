@@ -1,9 +1,9 @@
 
-import { useQuery, type QueryObserverResult, type RefetchOptions } from "@tanstack/react-query";
+import {type QueryObserverResult, type RefetchOptions } from "@tanstack/react-query";
 import type { userResponse } from "../Users";
 import PostControls from "./PostControls";
 import PostHeader from "./PostHeader";
-import { useContext, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Button, toast } from "@heroui/react";
 import { useAuthContext } from "../AuthContext";
@@ -37,6 +37,9 @@ interface PostType {
     user : userResponse
     refetch : (options?: RefetchOptions | undefined) => Promise<QueryObserverResult<postInterface | [postInterface]| undefined, Error>>
 }
+interface submitData{
+    body : string
+}
 
 export default function Post({post , user , refetch} : PostType){
     const {token} = useAuthContext()
@@ -49,7 +52,7 @@ export default function Post({post , user , refetch} : PostType){
             body : ""
         }
     })
-    async function submitHandler(data){
+    async function submitHandler(data : submitData){
             if(!token || !id){
                 return
             }

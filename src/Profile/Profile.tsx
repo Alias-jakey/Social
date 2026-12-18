@@ -2,14 +2,31 @@ import {useEffect, useRef, useState } from "react"
 import { useAuthContext } from "../AuthContext"
 import { Link, useParams } from "react-router-dom"
 import { getSpecificUser, type userResponse } from "../Users"
-import { Button } from "@heroui/react"
+import { Button, Form, Input, Tabs, toast } from "@heroui/react"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faPen } from "@fortawesome/free-solid-svg-icons"
+import { regex } from "../Forms/RegisterForm"
+import { useForm } from "react-hook-form"
+import { changePassword } from "../Auth"
+export interface PasswordData{
+    password : string  ,
+    newPassword : string
+}
 
 export default function Profile(){
-    const {token  , user} = useAuthContext()
+    const {token  , user , changeToken} = useAuthContext()
     const {profileid} = useParams()
+    const form  = useRef<null|HTMLFormElement>(null)
     const [userId , setUserId] = useState<userResponse|null>(null)
+    const {register , handleSubmit , formState, getValues} = useForm(
+        {
+            defaultValues : {
+                password : "",
+                newPassword : ""
+            }
+        }
+    )
+    const {errors , isSubmitting} = formState
     useEffect(()=>{
         if(user?.id != profileid){
             GetUser()
@@ -23,6 +40,26 @@ export default function Profile(){
                 const res = await getSpecificUser(token , profileid)
                 setUserId(res.data.user)
             }
+        }
+    async function submitData(passwordData : PasswordData){
+        const {newPassword , password} = getValues()
+        if(!token){
+            return
+        }
+        if(newPassword == password){
+            toast.danger("New password cannot be the same as the old password")
+            return
+        }
+                const {success , message , data} = await changePassword(token , passwordData)
+                if(!success){
+                    toast.danger("Incorrect old Password")
+                    throw Error(message)
+                }
+                toast.success(message)
+                changeToken(data.token)
+                GetUser()
+                
+    
         }
     const coverInput = useRef<null|HTMLInputElement>(null)
     function coverHandler(){
@@ -80,6 +117,83 @@ export default function Profile(){
                                 )}
                             </div>
                           </div>
+                    </div>
+                </div>
+            </section>
+            <section id="profile-cover" className="overflow-hidden pb-6 w-full">
+                <div className="lg:w-5xl mx-auto w-full ">
+                    <div className="my-6">
+                        <Tabs className="w-full ">
+      <Tabs.ListContainer>
+        <Tabs.List aria-label="Options">
+          <Tabs.Tab id="personal-posts">
+            Your Posts
+            <Tabs.Indicator />
+          </Tabs.Tab>
+          <Tabs.Tab id="Account-info">
+            Account info
+            <Tabs.Indicator />
+          </Tabs.Tab>
+        </Tabs.List>
+      </Tabs.ListContainer>
+      <Tabs.Panel className="pt-4" id="personal-posts">
+        <p>View your project overview and recent activity.</p>
+      </Tabs.Panel>
+      <Tabs.Panel className="pt-4" id="Account-info">
+        <Tabs className="w-full max-w-lg" orientation="vertical">
+      <Tabs.ListContainer>
+        <Tabs.List aria-label="Vertical tabs">
+          <Tabs.Tab id="security" className="m-0">
+            Account
+            <Tabs.Indicator />
+          </Tabs.Tab>
+        </Tabs.List>
+      </Tabs.ListContainer>
+      <Tabs.Panel className="px-4" id="security">
+        <h3 className="mb-2 font-semibold">Security Settings</h3>
+        <p className="text-sm text-muted">Manage your account information</p>
+        <Button onClick={()=>{form.current?.classList.toggle("hidden")}} className={"px-4 py-2 bg-blue-600 text-white font-bold rounded-xl my-6"}>Change Password</Button>
+        <Form ref={form}  onSubmit={handleSubmit(submitData)} className=" hidden flex space-y-4 flex-col items-start justify-center">
+                    <Input fullWidth {...register("password" , {
+                        required : {
+                            value : true,
+                            message : "Input Password"
+                        },
+                        minLength : {
+                            value : 8,
+                            message : "Make sure your password is 8 letters long"
+                        },
+                        pattern : {
+                            value : regex.password,
+                            message : "Make sure the first letter is Uppercase and that your password contains one special character"
+                        }
+        
+                    })} type="password" placeholder="Old password" aria-label="Old password" className={"w-full shadow-md p-2 rounded-xl border-1 border-gray-800/50"}/>
+                    {errors.password === undefined ? <></> :<p className="text-red-600 m-0 text-md mx-1 mb-2">{errors.password.message}</p> }
+                    <Input fullWidth {...register("newPassword" , {
+                        required : {
+                            value : true,
+                            message : "Input Password"
+                        },
+                        minLength : {
+                            value : 8,
+                            message : "Make sure your password is 8 letters long"
+                        },
+                        pattern : {
+                            value : regex.password,
+                            message : "Make sure the first letter is Uppercase and that your password contains one special character"
+                        }
+        
+                    })} type="password" placeholder="New password" aria-label="New password" className={"w-full shadow-md p-2 rounded-xl border-1 border-gray-800/50"}/>
+                    {errors.newPassword === undefined ? <></> :<p className="text-red-600 m-0 text-md mx-1 mb-2">{errors.newPassword.message}</p> }
+                    <Button type="submit" isDisabled={isSubmitting} className={`w-full bg-blue-700 py-2 text-center rounded-full text-white font-bold ${isSubmitting &&  ("bg-gray-600")}`}>
+                        <span className={`loader hidden ${isSubmitting &&  ("inline-block")} `}></span>
+                    Confirm Password</Button>       
+                    </Form>
+      </Tabs.Panel>
+    </Tabs>
+      </Tabs.Panel>
+    </Tabs>
                     </div>
                 </div>
             </section>

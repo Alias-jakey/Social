@@ -20,7 +20,7 @@ export interface registerData{
     dateOfBirth : string,
     gender : string
 }
-const regex : regexType = {
+export const regex : regexType = {
     name : /^[A-z]{3}[A-z , ]+$/,
     password : /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/,
     email : /\w+@(gmail|yahoo|hotmail)\.com$/ ,
@@ -40,7 +40,7 @@ export default function RegisterForm(){
             gender : "male"
         }
     })
-    const {changeToken} = useAuthContext()
+    const {changeToken , GetUser} = useAuthContext()
     async function submitData(registerData : registerData){
             const {password , rePassword} = getValues()
             if(!(password === rePassword)){
@@ -54,6 +54,7 @@ export default function RegisterForm(){
             }
             toast.success(message)
             changeToken(data.token)
+            GetUser()
             navigate("/Social/Feed")
             
 
@@ -62,8 +63,8 @@ export default function RegisterForm(){
     return(
         <>
         <div className="mb-4">
-            <h1 className="font-bold text-lg mb-4">Log into Social club</h1>
-            <p className="text-gray-600/80 text-sm ">Log in to continue exploring Social Club</p>
+            <h1 className="font-bold text-lg mb-4">Register into Social club</h1>
+            <p className="text-gray-600/80 text-sm ">Register in to continue exploring Social Club</p>
         </div>
         <Form  onSubmit={handleSubmit(submitData)} className="flex space-y-4 flex-col items-start justify-center">
             <Input fullWidth {...register("name" , { required : {

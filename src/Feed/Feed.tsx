@@ -1,7 +1,7 @@
 
 import { useAuthContext } from "../AuthContext";
 import "./Feed.css"
-import Post, { type postInterface } from "../Post/post";
+import Post from "../Post/post";
 import { getAllPosts } from "../Posts";
 import {   Outlet, useLocation } from "react-router-dom";
 import CreatePost from "../CreatePost/CreatePost";
@@ -11,7 +11,7 @@ import { useQuery } from "@tanstack/react-query";
 export default function Feed(){
     const {pathname} =  useLocation()
     const {token , user} = useAuthContext()
-    const {data , error ,  isLoading , isError , refetch } = useQuery({ queryKey: ['allPosts'], 
+    const {data  ,  isLoading  , refetch } = useQuery({ queryKey: ['allPosts'], 
                             queryFn: async ()=>{if(!token){return};return await getAllPosts(token)},
                             select : (data) => (data?.data.posts),
                             staleTime : 10000
@@ -36,8 +36,8 @@ export default function Feed(){
             <aside className="vh-100 border-e-1 border-gray-600/50 px-4 py-6 w-1/3"></aside>
             <section className="w-2/3 px-10 pt-6 space-y-6">
                 <CreatePost user={user} refetch={refetch}/>
-                {data.map((post)=>{
-                    return <Post post={post} refetch={refetch} user={user} />
+                {data.map((post , idx)=>{
+                    return <Post post={post} key={idx} refetch={refetch} user={user} />
                 })}
             </section>
             <aside className="vh-100 border-s-1 border-gray-600/50 px-4 py-6 w-1/3"></aside>

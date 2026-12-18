@@ -1,6 +1,6 @@
 import {useEffect, useState } from "react";
 import AuthStatBlock from "../AuthStatBlock"
-import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 
 export interface loginStats {
     title : string,

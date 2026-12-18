@@ -5,7 +5,8 @@ const authContext = createContext<authContextInterface>({
     token: "" ,
     changeToken: (_token: string) => {},
     removeToken: () => {} ,
-    user : null
+    user : null,
+    GetUser : () => {}
 })
 
 interface contextType{
@@ -15,7 +16,8 @@ interface authContextInterface{
     token: string | null,
     changeToken: (_token: string) => void,
     removeToken: () => void ,
-    user : null | userResponse
+    user : null | userResponse,
+     GetUser : ()=> void
 }
 
 export default function AuthContextProvider({children} : contextType){
@@ -39,7 +41,7 @@ export default function AuthContextProvider({children} : contextType){
         localStorage.setItem("token" , token)
     }
     return(
-        <authContext.Provider value={{token , changeToken , removeToken , user}}>
+        <authContext.Provider value={{token , changeToken , removeToken , user , GetUser}}>
             {children}
         </authContext.Provider>
     )

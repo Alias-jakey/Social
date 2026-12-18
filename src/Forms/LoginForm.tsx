@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form"
 import { signIn } from "../Auth";
 import { useAuthContext } from "../AuthContext";
 import { useNavigate } from "react-router-dom";
+import { getUser } from "../Users";
 
 interface regexType {
     password : RegExp,
@@ -26,7 +27,7 @@ export default function RegisterForm(){
             password : "",
         }
     })
-    const {changeToken} = useAuthContext()
+    const {changeToken , GetUser} = useAuthContext()
     async function submitData(loginData : loginData){
             const {success , message , data} = await signIn(loginData)
             if(!success){
@@ -35,6 +36,7 @@ export default function RegisterForm(){
             }
             toast.success(message)
             changeToken(data.token)
+            GetUser()
             navigate("/Social/Feed")
             
 
