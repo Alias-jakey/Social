@@ -40,7 +40,7 @@ export default function RegisterForm(){
             gender : "male"
         }
     })
-    const {changeToken , GetUser} = useAuthContext()
+    const {changeToken } = useAuthContext()
     async function submitData(registerData : registerData){
             const {password , rePassword} = getValues()
             if(!(password === rePassword)){

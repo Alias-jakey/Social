@@ -26,7 +26,7 @@ export default function RegisterForm(){
             password : "",
         }
     })
-    const {changeToken , GetUser} = useAuthContext()
+    const {changeToken } = useAuthContext()
     async function submitData(loginData : loginData){
             const {success , message , data} = await signIn(loginData)
             if(!success){
