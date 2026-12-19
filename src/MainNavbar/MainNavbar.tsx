@@ -13,7 +13,7 @@ export default function MainNavbar(){
     const {token , removeToken , user} = useAuthContext()
 
     useEffect(()=>{
-        setNavitem(pathname.split("/")[2])
+        setNavitem(pathname.split("/")[1])
     } , [pathname])
     return(
         <nav className="overflow-hidden py-4 bg-gray-200 border-b-1 border-gray-800/50 fixed z-99 top-0 start-0 end-0">
