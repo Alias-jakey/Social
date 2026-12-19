@@ -13,7 +13,7 @@ export default function MainNavbar(){
     const {token , removeToken , user} = useAuthContext()
 
     useEffect(()=>{
-        setNavitem(pathname.split("/")[1])
+        setNavitem(pathname.split("/")[1].toLowerCase())
     } , [pathname])
     return(
         <nav className="overflow-hidden py-4 bg-gray-200 border-b-1 border-gray-800/50 fixed z-99 top-0 start-0 end-0">
@@ -30,15 +30,15 @@ export default function MainNavbar(){
                          {token && user != null && (
                             <>
                             <div className='flex items-center justify-center rounded-full bg-gray-300 text-center'>
-                            <Link to="/Feed" className={`rounded-full lg:m-1 px-4 py-2 flex items-center justify-center ${navItem == "Feed" ? "bg-white font-bold" : "text-gray-600/80"}`}>
+                            <Link to="/Feed" className={`rounded-full lg:m-1 px-4 py-2 flex items-center justify-center ${navItem == "feed" ? "bg-white font-bold" : "text-gray-600/80"}`}>
                                 <FontAwesomeIcon icon={faHome} className='mx-1'/>
                                 <span className='lg:block hidden'>Feed</span>
                             </Link>
-                            <Link to={`/Profile/${user._id}`} className={`rounded-full lg:m-1 px-4 py-2 flex items-center justify-center ${navItem == "Profile" ? "bg-white font-bold" : "text-gray-600/80"}`}>
+                            <Link to={`/Profile/${user._id}`} className={`rounded-full lg:m-1 px-4 py-2 flex items-center justify-center ${navItem == "profile" ? "bg-white font-bold" : "text-gray-600/80"}`}>
                                 <FontAwesomeIcon icon={faUser} className='mx-1'/>
                                 <span className='lg:block hidden'>Profile</span>
                             </Link>                            
-                            <Link to="/Notifications" className={`rounded-full lg:m-1 px-4 py-2 flex items-center justify-center ${navItem == "Notifications" ? "bg-white font-bold" : "text-gray-600/80"}`}>
+                            <Link to="/Notifications" className={`rounded-full lg:m-1 px-4 py-2 flex items-center justify-center ${navItem == "notifications" ? "bg-white font-bold" : "text-gray-600/80"}`}>
                                 <FontAwesomeIcon icon={faBell} className='mx-1'/>
                                 <span className='lg:block hidden'>Notifications</span>
                             </Link>                         

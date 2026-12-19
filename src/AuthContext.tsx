@@ -39,6 +39,7 @@ export default function AuthContextProvider({children} : contextType){
     function changeToken(token : string){
         setToken(token)
         localStorage.setItem("token" , token)
+        GetUser()
     }
     return(
         <authContext.Provider value={{token , changeToken , removeToken , user , GetUser}}>

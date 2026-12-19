@@ -6,15 +6,19 @@ import { getAllPosts } from "../Posts";
 import {   Outlet, useLocation } from "react-router-dom";
 import CreatePost from "../CreatePost/CreatePost";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 
 
 export default function Feed(){
     const {pathname} =  useLocation()
-    const {token , user} = useAuthContext()
+    const {token , user , GetUser} = useAuthContext()
     const {data  ,  isLoading  , refetch } = useQuery({ queryKey: ['allPosts'], 
                             queryFn: async ()=>{if(!token){return};return await getAllPosts(token)},
                             select : (data) => (data?.data.posts),
                             staleTime : 10000
+     })
+     useEffect(()=>{
+        GetUser() , []
      })
     if(isLoading){
         return(
@@ -29,7 +33,7 @@ export default function Feed(){
         </main>
         )
     }
-    if(pathname == "/Feed" && data  && user){
+    if(pathname.toLowerCase() == "/feed" && data  && user){
         return(
         <>
         <main className="bg-gray-300 min-h-[100vh] pt-24 py-6 flex ">

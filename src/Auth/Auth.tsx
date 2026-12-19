@@ -18,7 +18,7 @@ export default function Auth(){
     const {pathname} = useLocation()
     useEffect(
         ()=>{
-            if(pathname == "/Login"){
+            if(pathname.toLowerCase() == "/login"){
                 setMethod("/Login")
             }else{
                 setMethod("/Register")

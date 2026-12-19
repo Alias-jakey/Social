@@ -5,9 +5,9 @@ import { useAuthContext } from "../AuthContext";
 export default function ProtectedAuthRoutes(){
     const {token} = useAuthContext()
     const {pathname} = useLocation()
-    if(!token && !(pathname == "/Social/login" || pathname == "/Social/Register")){
+    if(!token && !(pathname == "/login" || pathname == "/Register")){
        return( <>
-       <Navigate to="/Social/Login"/>
+       <Navigate to="/Login"/>
        </>)
     }
     return <Outlet/>

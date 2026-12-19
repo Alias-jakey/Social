@@ -35,7 +35,6 @@ export default function RegisterForm(){
             }
             toast.success(message)
             changeToken(data.token)
-            GetUser()
             navigate("/Feed")
             
 
