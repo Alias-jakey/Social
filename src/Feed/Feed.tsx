@@ -29,7 +29,7 @@ export default function Feed(){
         </main>
         )
     }
-    if(pathname == "/Social/Feed" && data  && user){
+    if(pathname == "/Feed" && data  && user){
         return(
         <>
         <main className="bg-gray-300 min-h-[100vh] pt-24 py-6 flex ">

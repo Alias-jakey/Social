@@ -110,7 +110,7 @@ export default function Profile(){
                                 {profileid == user?.id && (
                                     <div className="py-6 space-x-4">
                                         <Button className={"text-white px-4 py-2 bg-blue-600 rounded-xl font-bold"}>Edit Profile</Button>
-                                        <Link to={"/Social/Feed#create-post"}>
+                                        <Link to={"/Feed#create-post"}>
                                             <Button className={"text-white px-4 py-2 bg-blue-600 rounded-xl font-bold"}>Create Post</Button>
                                         </Link>
                                     </div>

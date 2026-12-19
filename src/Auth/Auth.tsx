@@ -18,7 +18,7 @@ export default function Auth(){
     const {pathname} = useLocation()
     useEffect(
         ()=>{
-            if(pathname == "/Social/Login"){
+            if(pathname == "/Login"){
                 setMethod("/Login")
             }else{
                 setMethod("/Register")
@@ -51,8 +51,8 @@ export default function Auth(){
                 <section id="form-section" className="w-full overflow-hidden me-4">
                     <div className="flex-col items-center justify-center rounded-xl w-full bg-white p-4">
                         <div className="flex items-center mb-8 justify-content rounded-xl bg-gray-500/50">
-                            <Link to="/Social/Login" className={`text-center m-2 py-2 px-4 w-[50%] text-md font-bold rounded-xl ${method == "/Login" ? "text-blue-800 bg-white" : ""}`}>Login</Link>
-                            <Link to="/Social/Register" className={`text-center m-2 py-2 px-4 w-[50%] text-md font-bold rounded-xl ${method == "/Register" ? "text-blue-800 bg-white" : ""}`}>Register</Link>
+                            <Link to="/Login" className={`text-center m-2 py-2 px-4 w-[50%] text-md font-bold rounded-xl ${method == "/Login" ? "text-blue-800 bg-white" : ""}`}>Login</Link>
+                            <Link to="/Register" className={`text-center m-2 py-2 px-4 w-[50%] text-md font-bold rounded-xl ${method == "/Register" ? "text-blue-800 bg-white" : ""}`}>Register</Link>
                         </div>
                     <Outlet/>
                     

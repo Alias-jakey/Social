@@ -31,7 +31,7 @@ declare global {
 window.__TANSTACK_QUERY_CLIENT__ = queryClient
 const router = createBrowserRouter([
   {
-    path: "/Social",
+    path: "",
     element: <Layout/>,
     children : [
       {
@@ -43,11 +43,11 @@ const router = createBrowserRouter([
             element : <ProtectedUserRoutes/>,
             children : [
               {
-            path : "/Social/Login",
+            path : "/Login",
             element : <LoginForm/>,
           },
           {
-            path : "/Social/Register",
+            path : "/Register",
             element : <RegisterForm/>,
           }
             ]
@@ -58,22 +58,22 @@ const router = createBrowserRouter([
         path : "",
         element : <ProtectedAuthRoutes/>,
         children : [
-          {
-        path : "/Social/Notifications",
+      {
+        path : "/Notifications",
         element : <Notifcations/>,
       },
       {
-        path : "/Social/Feed",
+        path : "/Feed",
         element : <Feed/>,
         children : [
           {
-            path : "/Social/Feed/:postId",
+            path : "/Feed/:postId",
             element : <PostDetails/> 
           }
         ]
       },
       {
-        path : "/Social/Profile/:profileid",
+        path : "/Profile/:profileid",
         element : <Profile/>
       }
         ]

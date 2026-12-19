@@ -5,7 +5,7 @@ import { useAuthContext } from "../AuthContext";
 export default function ProtectedUserRoutes(){
     const {token} = useAuthContext()
     if(token){
-       return <Navigate to="/Social/Feed"/>
+       return <Navigate to="/Feed"/>
     }
     return <Outlet/>
 }

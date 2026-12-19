@@ -29,7 +29,7 @@ export default function PostHeader({_id , photo , createdAt , username , userId 
     return (
         <div className="flex items-center justify-between w-full px-4">
                         <div className="flex items-center justify-start" >
-                            <Link to={`/Social/Profile/${_id}`}>
+                            <Link to={`/Profile/${_id}`}>
                                 <img src={photo} alt={username} className="size-[2rem] rounded-full bg-gray-600/50"/>
                             </Link>
                             <div className="flex flex-col items-start justify-center mx-2" user-id={_id}>

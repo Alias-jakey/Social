@@ -30,15 +30,15 @@ export default function MainNavbar(){
                          {token && user != null && (
                             <>
                             <div className='flex items-center justify-center rounded-full bg-gray-300 text-center'>
-                            <Link to="/Social/Feed" className={`rounded-full lg:m-1 px-4 py-2 flex items-center justify-center ${navItem == "Feed" ? "bg-white font-bold" : "text-gray-600/80"}`}>
+                            <Link to="/Feed" className={`rounded-full lg:m-1 px-4 py-2 flex items-center justify-center ${navItem == "Feed" ? "bg-white font-bold" : "text-gray-600/80"}`}>
                                 <FontAwesomeIcon icon={faHome} className='mx-1'/>
                                 <span className='lg:block hidden'>Feed</span>
                             </Link>
-                            <Link to={`/Social/Profile/${user._id}`} className={`rounded-full lg:m-1 px-4 py-2 flex items-center justify-center ${navItem == "Profile" ? "bg-white font-bold" : "text-gray-600/80"}`}>
+                            <Link to={`/Profile/${user._id}`} className={`rounded-full lg:m-1 px-4 py-2 flex items-center justify-center ${navItem == "Profile" ? "bg-white font-bold" : "text-gray-600/80"}`}>
                                 <FontAwesomeIcon icon={faUser} className='mx-1'/>
                                 <span className='lg:block hidden'>Profile</span>
                             </Link>                            
-                            <Link to="/Social/Notifications" className={`rounded-full lg:m-1 px-4 py-2 flex items-center justify-center ${navItem == "Notifications" ? "bg-white font-bold" : "text-gray-600/80"}`}>
+                            <Link to="/Notifications" className={`rounded-full lg:m-1 px-4 py-2 flex items-center justify-center ${navItem == "Notifications" ? "bg-white font-bold" : "text-gray-600/80"}`}>
                                 <FontAwesomeIcon icon={faBell} className='mx-1'/>
                                 <span className='lg:block hidden'>Notifications</span>
                             </Link>                         

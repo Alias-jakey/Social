@@ -51,7 +51,7 @@ export default function PostControls({likesCount , commentsCount , id , likes , 
                 <FontAwesomeIcon icon={faReply} className="text-gray-600"/>
             </button>
             </div>
-            <Link to={`/Social/Feed/${id}`} className="text-sm text-gray-600 font-[400]">View Post details</Link>
+            <Link to={`/Feed/${id}`} className="text-sm text-gray-600 font-[400]">View Post details</Link>
         </div>
     )
 }
